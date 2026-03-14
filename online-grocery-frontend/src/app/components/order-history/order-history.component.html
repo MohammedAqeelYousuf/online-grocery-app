@@ -1,0 +1,36 @@
+<div class="order-history-page">
+  <h1 class="page-title">
+    <i class="fas fa-history"></i> Order History
+  </h1>
+
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading orders...</p>
+  </div>
+
+  <div *ngIf="!loading && orders.length === 0" class="no-orders">
+    <i class="fas fa-inbox"></i>
+    <h2>No orders yet</h2>
+    <p>You haven't placed any orders yet. Start shopping!</p>
+  </div>
+
+  <div *ngIf="!loading && orders.length > 0" class="orders-container">
+    <div *ngFor="let order of orders; let i = index" class="order-card" [style.animation-delay]="(i * 100) + 'ms'">
+      <div class="order-header">
+        <div class="order-info">
+          <h3>Order #{{ order.orderId }}</h3>
+          <p class="order-customer">{{ order.customerName }}</p>
+        </div>
+        <div class="order-amount">
+          ₹{{ order.totalAmount | number:'1.2-2' }}
+        </div>
+      </div>
+
+      <div class="order-details">
+        <span class="order-date">
+          <i class="fas fa-calendar"></i> {{ order.orderDate | date:'MMM dd, yyyy' }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

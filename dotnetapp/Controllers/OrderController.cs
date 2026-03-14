@@ -13,7 +13,7 @@ namespace dotnetapp.Controllers
     public class OrderController : ControllerBase
     {
         private readonly HttpClient _http;
-        private const string BaseUrl = "http://localhost:8080/api";
+        private const string BaseUrl = "http://localhost:8080/api/orders";
 
         public OrderController(IHttpClientFactory httpClientFactory)
         {
@@ -24,18 +24,33 @@ namespace dotnetapp.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Order>>> GetOrders(CancellationToken ct)
         {
-            var orders = await _http.GetFromJsonAsync<IEnumerable<Order>>($"{BaseUrl}/orders", ct);
-            return Ok(orders);
+            try
+            {
+                var orders = await _http.GetFromJsonAsync<IEnumerable<Order>>(BaseUrl, cancellationToken: ct);
+                return Ok(orders);
+            }
+            catch
+            {
+                return StatusCode(500, "Error fetching orders");
+            }
         }
 
         // POST: api/orders
         [HttpPost]
         public async Task<ActionResult<Order>> CreateOrder([FromBody] Order order, CancellationToken ct)
         {
-            var resp = await _http.PostAsJsonAsync($"{BaseUrl}/orders", order, ct);
-            if (!resp.IsSuccessStatusCode) return StatusCode((int)resp.StatusCode, await resp.Content.ReadAsStringAsync(ct));
-            var created = await resp.Content.ReadFromJsonAsync<Order>(cancellationToken: ct);
-            return CreatedAtAction(nameof(GetOrders), new { id = created?.OrderId }, created);
+            try
+            {
+                var resp = await _http.PostAsJsonAsync(BaseUrl, order, ct);
+                if (!resp.IsSuccessStatusCode)
+                    return StatusCode((int)resp.StatusCode, await resp.Content.ReadAsStringAsync(ct));
+                var created = await resp.Content.ReadFromJsonAsync<Order>(cancellationToken: ct);
+                return CreatedAtAction(nameof(GetOrders), new { id = created?.OrderId }, created);
+            }
+            catch
+            {
+                return StatusCode(500, "Error creating order");
+            }
         }
     }
 }
