@@ -1,0 +1,34 @@
+{
+  "Products": [
+    {
+      "ProductId": 1,
+      "Name": "Apple",
+      "Category": "Fruits",
+      "Price": 0.5,
+      "StockQuantity": 100
+    },
+    {
+      "ProductId": 2,
+      "Name": "Banana",
+      "Category": "Fruits",
+      "Price": 0.3,
+      "StockQuantity": 150
+    },
+    {
+      "ProductId": 3,
+      "Name": "Carrot",
+      "Category": "Vegetables",
+      "Price": 0.2,
+      "StockQuantity": 200
+    },
+    {
+      "ProductId": 4,
+      "Name": "Bread",
+      "Category": "Bakery",
+      "Price": 1.0,
+      "StockQuantity": 50
+    }
+  ],
+  "Orders": [],
+  "OrderItems": []
+}
