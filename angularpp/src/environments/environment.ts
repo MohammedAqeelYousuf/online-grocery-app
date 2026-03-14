@@ -3,7 +3,9 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  apiUrl: 'https://ide-cecdefacddeba344244868aeddabeabacbaeffone.premiumproject.examly.io/proxy/8080',
+  frontendUrl: 'https://8081-cecdefacddeba344244868aeddabeabacbaeffone.premiumproject.examly.io'
 };
 
 /*
