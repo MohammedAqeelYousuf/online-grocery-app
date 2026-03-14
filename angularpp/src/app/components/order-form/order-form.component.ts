@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { CartService, CartItem } from '../../services/cart.service';
-import { OrderService, OrderItem } from '../../services/order.service';
-import { AuthService } from '../../services/auth.service';
+import { CartService, CartItem } from '../../../../../online-grocery-frontend/src/app/services/cart.service';
+import { OrderService, OrderItem } from '../../../../../online-grocery-frontend/src/app/services/order.service';
+import { AuthService } from '../../../../../online-grocery-frontend/src/app/services/auth.service';
 import { Router } from '@angular/router';
 
 @Component({

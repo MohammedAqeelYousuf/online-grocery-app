@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { OrderService, Order } from '../../services/order.service';
+import { OrderService, Order } from '../../../../../online-grocery-frontend/src/app/services/order.service';
 
 @Component({
   selector: 'app-order-history',
