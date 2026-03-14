@@ -1,103 +1,119 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using dotnetapp.Data;
 using dotnetapp.Models;
+
 namespace dotnetapp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
     public class OrderItemsController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly IStaticDataService _dataService;
 
-        public OrderItemsController(AppDbContext context)
+        public OrderItemsController(IStaticDataService dataService)
         {
-            _context = context;
+            _dataService = dataService;
         }
 
-        // GET: api/OrderItems
         [HttpGet]
         public async Task<ActionResult<IEnumerable<OrderItem>>> GetOrderItems()
         {
-            return await _context.OrderItems.Include(oi => oi.Product).ToListAsync();
+            try
+            {
+                var orderItems = _dataService.GetAllOrderItems();
+                foreach (var item in orderItems)
+                {
+                    item.Order = _dataService.GetOrderById(item.OrderId);
+                    item.Product = _dataService.GetProductById(item.ProductId);
+                }
+                return Ok(orderItems);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = ex.Message });
+            }
         }
 
-        // GET: api/OrderItems/5
         [HttpGet("{id}")]
         public async Task<ActionResult<OrderItem>> GetOrderItem(int id)
         {
-            var orderItem =  _context.OrderItems.Include(oi => oi.Product).FirstOrDefault(oi => oi.Id == id);
-
-            if (orderItem == null)
+            try
             {
-                return NotFound();
-            }
+                var orderItem = _dataService.GetOrderItemById(id);
+                if (orderItem == null)
+                    return NotFound(new { message = "Order item not found" });
 
-            return orderItem;
+                orderItem.Order = _dataService.GetOrderById(orderItem.OrderId);
+                orderItem.Product = _dataService.GetProductById(orderItem.ProductId);
+                return Ok(orderItem);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = ex.Message });
+            }
         }
 
-        // POST: api/OrderItems
         [HttpPost]
         public async Task<ActionResult<OrderItem>> PostOrderItem(OrderItem orderItem)
         {
-            _context.OrderItems.Add(orderItem);
-            await _context.SaveChangesAsync();
+            try
+            {
+                if (orderItem.OrderId <= 0 || orderItem.ProductId <= 0)
+                    return BadRequest(new { message = "OrderId and ProductId are required" });
 
-            return CreatedAtAction("GetOrderItem", new { id = orderItem.Id }, orderItem);
+                var order = _dataService.GetOrderById(orderItem.OrderId);
+                var product = _dataService.GetProductById(orderItem.ProductId);
+
+                if (order == null || product == null)
+                    return BadRequest(new { message = "Invalid OrderId or ProductId" });
+
+                _dataService.AddOrderItem(orderItem);
+                orderItem.Order = order;
+                orderItem.Product = product;
+
+                return CreatedAtAction(nameof(GetOrderItem), new { id = orderItem.Id }, orderItem);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = ex.Message });
+            }
         }
 
-        // PUT: api/OrderItems/5
         [HttpPut("{id}")]
         public async Task<IActionResult> PutOrderItem(int id, OrderItem orderItem)
         {
-            if (id != orderItem.Id)
-            {
-                return BadRequest();
-            }
-
-            _context.Entry(orderItem).State = EntityState.Modified;
-
             try
             {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!OrderItemExists(id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
+                var existingItem = _dataService.GetOrderItemById(id);
+                if (existingItem == null)
+                    return NotFound(new { message = "Order item not found" });
 
-            return NoContent();
+                orderItem.Id = id;
+                _dataService.UpdateOrderItem(orderItem);
+                return Ok(orderItem);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = ex.Message });
+            }
         }
 
-        // DELETE: api/OrderItems/5
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteOrderItem(int id)
         {
-            var orderItem = await _context.OrderItems.FindAsync(id);
-            if (orderItem == null)
+            try
             {
-                return NotFound();
+                var orderItem = _dataService.GetOrderItemById(id);
+                if (orderItem == null)
+                    return NotFound(new { message = "Order item not found" });
+
+                _dataService.DeleteOrderItem(id);
+                return Ok(new { message = "Order item deleted successfully" });
             }
-
-            _context.OrderItems.Remove(orderItem);
-            await _context.SaveChangesAsync();
-
-            return NoContent();
-        }
-
-        private bool OrderItemExists(int id)
-        {
-            return _context.OrderItems.Any(e => e.Id == id);
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = ex.Message });
+            }
         }
     }
 }
