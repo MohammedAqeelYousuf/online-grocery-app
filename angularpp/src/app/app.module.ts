@@ -1,26 +1,33 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
+import { HttpClientModule } from '@angular/common/http';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { LoginComponent } from './components/login/login.component';
-import { AddProductComponent } from './components/add-product/add-product.component';
-import { ListProductComponent } from './components/list-product/list-product.component';
-import { AddOrdersComponent } from './components/add-orders/add-orders.component';
-import { ListOrdersComponent } from './components/list-orders/list-orders.component';
+import { ProductListComponent } from './components/product-list/product-list.component';
+import { CartComponent } from './components/cart/cart.component';
+import { OrderFormComponent } from './components/order-form/order-form.component';
+import { OrderHistoryComponent } from './components/order-history/order-history.component';
+import { NavbarComponent } from './components/navbar/navbar.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     LoginComponent,
-    AddProductComponent,
-    ListProductComponent,
-    AddOrdersComponent,
-    ListOrdersComponent
+    ProductListComponent,
+    CartComponent,
+    OrderFormComponent,
+    OrderHistoryComponent,
+    NavbarComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    HttpClientModule,
+    ReactiveFormsModule,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]
