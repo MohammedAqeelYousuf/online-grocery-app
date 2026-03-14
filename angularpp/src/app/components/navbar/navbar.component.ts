@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { AuthService } from '../../../../../online-grocery-frontend/src/app/services/auth.service';
-import { CartService } from '../../../../../online-grocery-frontend/src/app/services/cart.service';
+import { AuthService } from 'src/app/services/auth.service';
+import { CartService } from 'src/app/services/cart.service';
 import { Router } from '@angular/router';
 
 @Component({

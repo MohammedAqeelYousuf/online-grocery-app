@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CartService, CartItem } from '../../../../../online-grocery-frontend/src/app/services/cart.service';
+import { CartService, CartItem } from 'src/app/services/cart.service';
 import { Router } from '@angular/router';
 
 @Component({

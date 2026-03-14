@@ -3,15 +3,15 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface OrderItem {
-  orderItemId: number;
-  orderId: number;
+  orderItemId?: number;
+  orderId?: number;
   productId: number;
   quantity: number;
   subtotal: number;
 }
 
 export interface Order {
-  orderId: number;
+  orderId?: number;
   customerName: string;
   orderDate: Date;
   totalAmount: number;
@@ -37,7 +37,7 @@ export class OrderService {
   }
 
   // Create a new order
-  createOrder(order: Order): Observable<Order> {
+  createOrder(order: Omit<Order, 'orderId'>): Observable<Order> {
     return this.http.post<Order>(this.apiUrl, order);
   }
 
