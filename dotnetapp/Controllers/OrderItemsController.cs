@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using dotnetapp.Models;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-
+using dotnetapp.Data;
+using dotnetapp.Models;
 namespace dotnetapp.Controllers
 {
     [Route("api/[controller]")]
@@ -29,7 +29,7 @@ namespace dotnetapp.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<OrderItem>> GetOrderItem(int id)
         {
-            var orderItem = await _context.OrderItems.Include(oi => oi.Product).FindAsync(id);
+            var orderItem =  _context.OrderItems.Include(oi => oi.Product).FirstOrDefault(oi => oi.Id == id);
 
             if (orderItem == null)
             {

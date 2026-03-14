@@ -4,7 +4,7 @@ using dotnetapp.Models;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-
+using dotnetapp.Data;
 namespace dotnetapp.Controllers
 {
     [Route("api/[controller]")]
