@@ -15,15 +15,27 @@ namespace dotnetapp.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<OrderItem>()
-                .HasOne<Order>()
-                .WithMany()
-                .HasForeignKey(oi => oi.OrderId);
+            base.OnModelCreating(modelBuilder);
 
+            // OrderItem to Order relationship (1 to Many)
             modelBuilder.Entity<OrderItem>()
-                .HasOne<Product>()
+                .HasOne(oi => oi.Order)
+                .WithMany(o => o.OrderItems)
+                .HasForeignKey(oi => oi.OrderId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // OrderItem to Product relationship (Many to 1)
+            modelBuilder.Entity<OrderItem>()
+                .HasOne(oi => oi.Product)
                 .WithMany()
-                .HasForeignKey(oi => oi.ProductId);
+                .HasForeignKey(oi => oi.ProductId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Seed initial data
+            modelBuilder.Entity<Product>().HasData(
+                new Product { Id = 1, Name = "Apple", Category = "Fruits", Price = 1.50m, StockQuantity = 100, ImageUrl = "/images/apple.jpg" },
+                new Product { Id = 2, Name = "Milk", Category = "Dairy", Price = 2.99m, StockQuantity = 50, ImageUrl = "/images/milk.jpg" }
+            );
         }
     }
 }
